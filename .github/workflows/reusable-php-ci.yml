@@ -1,0 +1,44 @@
+# Reusable CI for PHP / Laravel projects.
+# Call from any repo:
+#
+#   jobs:
+#     ci:
+#       uses: nexisoft/.github/.github/workflows/reusable-php-ci.yml@main
+#       with:
+#         php-version: "8.3"
+name: Reusable PHP CI
+
+on:
+  workflow_call:
+    inputs:
+      php-version:
+        type: string
+        default: "8.3"
+      working-directory:
+        type: string
+        default: "."
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ inputs.php-version }}
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Prepare Laravel env (if present)
+        run: |
+          if [ -f artisan ] && [ -f .env.example ]; then
+            cp .env.example .env
+            php artisan key:generate
+          fi
+      - name: Run tests
+        run: |
+          if [ -f artisan ]; then php artisan test;
+          elif [ -f vendor/bin/phpunit ]; then vendor/bin/phpunit;
+          else echo "No test runner found"; fi

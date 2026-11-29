@@ -1,0 +1,6 @@
+{
+  "name": "Nexify CI",
+  "description": "Standard Nexify CI: lint, test and build using the org's reusable workflows.",
+  "iconName": "octicon-check-circle",
+  "categories": ["JavaScript", "TypeScript", "PHP"]
+}
