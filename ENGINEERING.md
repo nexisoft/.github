@@ -6,7 +6,8 @@
 
 | Prefix | Use | Example |
 |---|---|---|
-| `int-` | Internal company software | `int-hr-portal`, `int-billing-api` |
+| `saas-` | Our own SaaS products, sold to many customers | `saas-hr-api`, `saas-hr-web`, `saas-hr-mobile` |
+| `int-` | Internal software used only by Nexify | `int-website`, `int-ops-dashboard` |
 | `client-` | Client projects | `client-acme-web`, `client-acme-mobile` |
 | `lib-` | Shared libraries / packages | `lib-ui-kit`, `lib-auth` |
 | `infra-` | Infrastructure, IaC, deployment | `infra-terraform`, `infra-k8s` |
@@ -14,22 +15,13 @@
 | `poc-` | Experiments (archive or delete after 90 days) | `poc-ai-chatbot` |
 | `lab-` | Learning, training & intern practice | `lab-vue`, `lab-nuxt` |
 
-**`lab-` repos:** private, owned by the `@interns` team with `@leads` as mentors/reviewers. Interns still use branches and PRs here — it's practice for the real flow. Archive (don't delete) when the training ends.
+**`saas-` vs `client-`:** if one product is sold to many customers, it's `saas-`. Customer-specific needs go in as configuration, feature flags or plugins inside the SaaS repo — never a fork per customer. Use `client-` only for software built for one customer.
 
-Every repo is **private by default** and tagged with custom properties: `type` (internal / client / lib / infra) and `client` (where relevant).
+**`lab-` repos:** private. Interns still use branches and PRs here — it's practice for the real flow. Archive (don't delete) when the training ends.
 
-## 2. Teams & access
+Every repo is **private by default** and tagged with custom properties: `type` (saas / internal / client / lib / infra / lab) and `client` (where relevant).
 
-- Org base permission: **None**. Access is granted only through teams.
-- `@engineering` → read on internal repos
-- `@backend`, `@frontend`, `@mobile`, `@devops` → write on their repos
-- `@leads` → maintain; required reviewers via `CODEOWNERS`
-- `@client-<name>` → write on `client-<name>-*` repos only
-- `@interns` → write on `lab-*` repos; read on selected internal repos
-- Client staff → outside collaborators on their own repos only
-- 2FA is mandatory. Org owners are limited to 2–3 people.
-
-## 3. Git flow
+## 2. Git flow
 
 We use **GitHub Flow**:
 
@@ -54,19 +46,19 @@ fix(api): handle empty cart on checkout
 chore(deps): bump laravel to 11.x
 ```
 
-## 4. Releases
+## 3. Releases
 
 - Semantic versioning: `vMAJOR.MINOR.PATCH`.
 - Tag releases on `main`; production deploys from tags / GitHub Releases.
 - Each release has notes (GitHub auto-generated notes are fine).
 
-## 5. Secrets & security
+## 4. Secrets & security
 
 - Never commit `.env`, keys or credentials. Use **GitHub Actions secrets** and **environments** (`staging`, `production`) with required reviewers for production.
 - Enable Dependabot alerts, secret scanning and push protection on every repo.
 - If a secret is ever committed: rotate it immediately — removing it from history is not enough.
 
-## 6. Every repo must have
+## 5. Every repo must have
 - `README.md` — what it is, how to run it locally, how to deploy
 - `.env.example` (no real values)
 - `CODEOWNERS`

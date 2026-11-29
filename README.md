@@ -9,7 +9,7 @@ Organization-wide defaults for **nexisoft**. GitHub automatically applies the fi
 | `ISSUE_TEMPLATE/` | Default issue forms (bug, feature) |
 | `CONTRIBUTING.md` | How we work: branches, commits, PRs |
 | `SECURITY.md` | How to report vulnerabilities |
-| `ENGINEERING.md` | Engineering standards: repo naming, teams, git flow, releases |
+| `ENGINEERING.md` | Engineering standards: repo naming, git flow, releases |
 | `workflow-templates/` | Starter CI workflows shown under *Actions → New workflow* |
 | `.github/workflows/` | Reusable workflows other repos can call |
 
