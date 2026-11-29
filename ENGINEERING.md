@@ -12,6 +12,9 @@
 | `infra-` | Infrastructure, IaC, deployment | `infra-terraform`, `infra-k8s` |
 | `tool-` | Scripts, CLIs, dev tooling | `tool-db-backup` |
 | `poc-` | Experiments (archive or delete after 90 days) | `poc-ai-chatbot` |
+| `lab-` | Learning, training & intern practice | `lab-vue`, `lab-nuxt` |
+
+**`lab-` repos:** private, owned by the `@interns` team with `@leads` as mentors/reviewers. Interns still use branches and PRs here — it's practice for the real flow. Archive (don't delete) when the training ends.
 
 Every repo is **private by default** and tagged with custom properties: `type` (internal / client / lib / infra) and `client` (where relevant).
 
@@ -22,6 +25,7 @@ Every repo is **private by default** and tagged with custom properties: `type` (
 - `@backend`, `@frontend`, `@mobile`, `@devops` → write on their repos
 - `@leads` → maintain; required reviewers via `CODEOWNERS`
 - `@client-<name>` → write on `client-<name>-*` repos only
+- `@interns` → write on `lab-*` repos; read on selected internal repos
 - Client staff → outside collaborators on their own repos only
 - 2FA is mandatory. Org owners are limited to 2–3 people.
 
